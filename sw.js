@@ -1,6 +1,6 @@
 
 'use strict';
-const version='9f414da207db';
+const version='407983e7007f';
 const core='tao-shell-'+version;
 const media='tao-media-1';
 const pre=["/","/manifest.webmanifest","/favicon.svg","/assets/pic/bloom.webp","/assets/pic/dawn.webp","/static/year.a2fd8af9fbf6.json","/app-icons/taotao-152.png","/app-icons/taotao-180.png"];

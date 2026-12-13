@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-release="9f414da207db">
+<html lang="zh-CN" data-release="407983e7007f">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="format-detection" content="telephone=no,address=no,email=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-uG9gjCQTtYdMLHefiKovuDJzhPP8Si6ksfK0e6DoopQ='; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-Oe9wrSd6E+96uly2omz87lEPNUQYNd4ObWHj62rDn24='; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
 <title>桃桃英语乐园 · 365 天亲子英语</title>
 <meta name="description" content="每天 75 分钟，和桃桃一起听故事、做动作、开口聊天。全年 52 个主题，分成五次短活动。">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2589,7 +2589,7 @@ document.addEventListener('click',e=>{
 },true);
 
 
-const gardenVersion='9f414da207db';
+const gardenVersion='407983e7007f';
 const shelfKey='tao-media-1';
 const homeIcon=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
 const supportIcon='<svg viewBox="0 0 24 24" class="ico" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="3"/><path d="M11 18h2"/></svg>';
@@ -3040,11 +3040,11 @@ async function warmClip(url){
  const job=(async()=>{
   try{
     if(librarySounds?.has(url)&&await prepareClip(url))return;
-    if(!navigator.onLine||document.hidden||offlineTask)return;
+    if(!navigator.onLine||document.hidden||offlineTask)return false;
     const control=new AbortController(),limit=setTimeout(()=>control.abort(),10000);
     try{
       const r=await fetch(url,{priority:'low',cache:'force-cache',credentials:'omit',signal:control.signal});
-      if(!r.ok||r.status!==200||r.redirected||!r.headers.get('Content-Type')?.includes('audio/'))return;
+      if(!r.ok||r.status!==200||r.redirected||!r.headers.get('Content-Type')?.includes('audio/'))return false;
       if(!navigator.serviceWorker?.controller&&webCacheAvailable()){
         const c=localAudioCache||await caches.open(shelfKey);
         await c.put(url,r.clone())
@@ -3053,7 +3053,7 @@ async function warmClip(url){
       if(!clips.has(url)&&!noObjectAudio)rememberClip(url,b);
       librarySounds?.add(url)
     }finally{clearTimeout(limit)}
-  }catch(e){/* Normal touch playback is always available independently. */}
+  }catch(e){return false} // A cancelled fetch can precede pagehide. Never start the next clip during navigation.
  })().finally(()=>soundJobs.delete(url));
  soundJobs.set(url,job);return job
 }
@@ -3065,12 +3065,19 @@ function warmNext(){
    if(offlineTask||token!==warmSerial)return;
    const queue=nextSounds().filter(s=>!clips.has(s)&&!loadingClips.has(s));
    if(!queue.length)return;
-   const handle=async()=>{while(queue.length&&token===warmSerial&&!offlineTask&&!document.hidden)await warmClip(queue.shift())};
+   let stopped=false;
+   const handle=async()=>{
+     while(!stopped&&queue.length&&token===warmSerial&&!offlineTask&&!document.hidden){
+       if(await warmClip(queue.shift())===false)stopped=true
+     }
+   };
    await Promise.all([handle(),handle()])
  },screen==='home'?360:180)
 }
 addEventListener('online',warmNext);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)warmNext()});
+function stopPreparing(){warmSerial++;clearTimeout(warmTimer)}
+addEventListener('pagehide',stopPreparing);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopPreparing();else warmNext()});
 
 const actions={
  retryYear:()=>render(),look:openViewer,packageWeek:cacheWeek,cancelWeek:cancelWeek,backupJump:backupJump,applyNew,
