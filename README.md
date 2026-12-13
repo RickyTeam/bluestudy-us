@@ -1,5 +1,19 @@
-# Blue Study
+# 桃桃英语乐园
 
-Static coming-soon page for https://bluestudy.us.
+[bluestudy.us](https://bluestudy.us/) 是面向 4 岁起家庭的亲子英语课程。52 个主题周与年终故事会共 365 天。每天分成五站，每站约 15 分钟，可以分散到晨起、午后和睡前，配合真实对话、动作和线下游戏。
 
-GitHub Pages: main branch / repository root. No backend or build step.
+## 在 iPad 学习
+
+用 Safari 打开网站，在共享菜单选择「添加到主屏幕」。如果有「作为网页 App 打开」，保持开启。以后可以从小兔图标进入。
+
+- [全年课表](https://bluestudy.us/#calendar)可跳转到需要的一周。
+- [家长区](https://bluestudy.us/#parents)提供观察记录、进度导出与合并、可打印资料。
+- [使用指南](https://bluestudy.us/#ipad)支持把一周的活动和配套媒体保存到本机。等待保存完成后，从同一个入口打开。PDF 可另存到「文件」。
+
+## 数据和托管
+
+站点通过 GitHub Pages 提供静态内容，不需要登录、录音或提交个人信息。浏览器会向托管服务请求网页和媒体。学习进度、收藏与家长记录保存在使用中的浏览器或主屏幕应用内。更换入口、换设备或清理网站数据前，请先在家长区导出 JSON，再在新入口导入。
+
+发布目录为 main 分支根目录。保留 CNAME、.nojekyll 和 HTTPS 设置。课程界面、媒体、图标、清单与服务工作线程在同一站点提供。更新时需将首页、带版本号的静态资源和 sw.js 一起发布。
+
+[素材与字体许可](https://bluestudy.us/assets/NOTICES.txt)

@@ -1,0 +1,25 @@
+{
+  "id": "/",
+  "name": "桃桃英语乐园",
+  "short_name": "桃桃英语",
+  "description": "从 4 岁开始的 365 天亲子英语，听绘本、玩声音、开口聊。",
+  "lang": "zh-Hans",
+  "dir": "ltr",
+  "scope": "/",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fffbf3",
+  "theme_color": "#fffbf3",
+  "prefer_related_applications": false,
+  "icons": [
+    {"src":"/app-icons/taotao-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"/app-icons/taotao-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+    {"src":"/app-icons/taotao-mask.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ],
+  "shortcuts":[
+    {"name":"全年课表","url":"/#calendar"},
+    {"name":"故事屋","url":"/#books"},
+    {"name":"家长区","url":"/#parents"}
+  ]
+}
