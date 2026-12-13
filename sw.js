@@ -1,20 +1,33 @@
 
 'use strict';
-const version='7fcf944813dd';
+const version='9f414da207db';
 const core='tao-shell-'+version;
 const media='tao-media-1';
-const pre=["/","/manifest.webmanifest","/favicon.svg","/assets/pic/cover.webp","/static/garden.f106f2b93685.js","/static/garden.a8d17420e4bf.css","/static/boot.48a8bc5c77d3.js","/static/yuan-regular.cb6aef20bfd2.woff2","/static/yuan-bold.0cc919bd0daa.woff2","/static/nunito600.ecba8a5f8ba2.woff2","/static/nunito800.3625255a30c4.woff2","/static/nunito900.f2defd65dc30.woff2","/app-icons/taotao-152.png","/app-icons/taotao-167.png","/app-icons/taotao-180.png","/app-icons/taotao-192.png","/app-icons/taotao-512.png","/app-icons/taotao-mask.png"];
+const pre=["/","/manifest.webmanifest","/favicon.svg","/assets/pic/bloom.webp","/assets/pic/dawn.webp","/static/year.a2fd8af9fbf6.json","/app-icons/taotao-152.png","/app-icons/taotao-180.png"];
 const inProgress=new Map();
 const relativeURL=p=>new URL(p,self.location.origin).href;
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
     const cache=await caches.open(core);
-    await cache.addAll(pre.map(path=>new Request(relativeURL(path),{cache:path.startsWith('/static/')?'force-cache':'reload',credentials:'omit'})));
-    const html=await cache.match(relativeURL('/'));
-    const page=await html.text();
-    if(!pre.filter(n=>n.startsWith('/static/')&&/\.(js|css)$/.test(n)).every(path=>page.includes(path))){
-       throw new Error('The new application shell is still being deployed.')
+    await cache.addAll(pre.map(path=>new Request(relativeURL(path),{cache:path==='/'?'default':'force-cache',credentials:'omit'})));
+    const dataPath=pre.find(v=>v.startsWith('/static/year.'));
+    const valid=async(name,response)=>{
+       if(!response||response.status!==200||response.redirected)return false;
+       if(name==='/'){
+         const html=await response.text();
+         return html.includes('data-release="'+version+'"')&&html.includes(dataPath)
+       }
+       const sum=await crypto.subtle.digest('SHA-256',await response.arrayBuffer());
+       return name.includes('.'+[...new Uint8Array(sum).slice(0,6)].map(v=>v.toString(16).padStart(2,'0')).join('')+'.')
+    };
+    for(const path of ['/',dataPath]){
+       const url=relativeURL(path);
+       if(await valid(path,await cache.match(url)))continue;
+       const r=await fetch(url,{cache:'reload',credentials:'omit'});
+       if(!await valid(path,r.clone()))throw Error('Release data is still being published.');
+       await cache.put(url,r)
     }
+    await self.skipWaiting()
   })())
 });
 self.addEventListener('activate',event=>{
