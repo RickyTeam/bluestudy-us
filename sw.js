@@ -1,9 +1,9 @@
 
 'use strict';
-const version='6e4a246c40dd';
+const version='7fcf944813dd';
 const core='tao-shell-'+version;
 const media='tao-media-1';
-const pre=["/","/manifest.webmanifest","/favicon.svg","/assets/pic/cover.webp","/static/garden.c2ef20f34e0d.js","/static/garden.a8d17420e4bf.css","/static/boot.48a8bc5c77d3.js","/static/yuan-regular.cb6aef20bfd2.woff2","/static/yuan-bold.0cc919bd0daa.woff2","/static/nunito600.ecba8a5f8ba2.woff2","/static/nunito800.3625255a30c4.woff2","/static/nunito900.f2defd65dc30.woff2","/app-icons/taotao-152.png","/app-icons/taotao-167.png","/app-icons/taotao-180.png","/app-icons/taotao-192.png","/app-icons/taotao-512.png","/app-icons/taotao-mask.png"];
+const pre=["/","/manifest.webmanifest","/favicon.svg","/assets/pic/cover.webp","/static/garden.f106f2b93685.js","/static/garden.a8d17420e4bf.css","/static/boot.48a8bc5c77d3.js","/static/yuan-regular.cb6aef20bfd2.woff2","/static/yuan-bold.0cc919bd0daa.woff2","/static/nunito600.ecba8a5f8ba2.woff2","/static/nunito800.3625255a30c4.woff2","/static/nunito900.f2defd65dc30.woff2","/app-icons/taotao-152.png","/app-icons/taotao-167.png","/app-icons/taotao-180.png","/app-icons/taotao-192.png","/app-icons/taotao-512.png","/app-icons/taotao-mask.png"];
 const inProgress=new Map();
 const relativeURL=p=>new URL(p,self.location.origin).href;
 self.addEventListener('install',event=>{
